@@ -6,12 +6,13 @@ Started at HackTX 2026.
 
 ## Features
 
-- Only shows up where you work. It appears in note-taking and whiteboard apps (OneNote, Paint, Word, Notion, Obsidian, Miro, a PDF) and in browser tabs for sites like Google Docs or Excalidraw. Switch to anything else and it hides.
-- Reads the problem itself. When you open your notes it finds the problem on the page. If there are a few, it asks which one you're on. If the page is just notes, it waits until you start a problem.
-- Checks your work as you write. When you finish a line it takes a look. If something's wrong it boxes the exact part and tells you what went wrong in that line, without telling you the fix. Fix it and the box goes away.
-- Hint and Video. Hints get more specific each time you ask. Video opens a YouTube clip at the minute that explains the concept.
-- Classes. Add your classes and their topics (or drop in the syllabus) and it sticks to methods you've actually covered.
-- Custom sprite. Swap the monkey for a photo of your TA or your dog. The cutout runs locally.
+myTA only shows up where you work. It appears in note-taking and whiteboard apps (OneNote, Paint, Word, Notion, Obsidian, Miro, a PDF) and in browser tabs for sites like Google Docs or Excalidraw. Switch to anything else and it hides.
+
+It reads the problem itself. When you open your notes it finds the problem on the page. If there are a few, it asks which one you're on, and if the page is just notes, it waits until you start a problem.
+
+It checks your work as you write. When you finish a line it takes a look. If something's wrong it boxes the exact part and tells you what went wrong in that line, without telling you the fix. Fix it and the box goes away.
+
+If you're stuck, Hint gives you a nudge that gets more specific each time you ask, and Video opens a YouTube clip at the minute that explains the concept. You can also add your classes and their topics (or drop in the syllabus) so it sticks to methods you've actually covered, and you can swap the monkey for a photo of your TA or your dog. The cutout runs locally.
 
 ## Setup
 
@@ -29,11 +30,13 @@ If npm asks before running install scripts, allow them for `electron`, `koffi` a
 
 ## How it works
 
-- Electron + React + TypeScript. The monkey and its buttons live in a small always-on-top window that never takes focus. The red box is drawn on a separate transparent layer that lets clicks through.
-- Seeing the screen. It finds the window in front with Win32 calls (through `koffi`) and reads browser tab addresses with Windows UI Automation. Screenshots come from Electron's `desktopCapturer`, and myTA's own windows are excluded from them.
-- Deciding when to look. A tiny grayscale thumbnail is compared a few times a second. A read only happens after your work changes and then stays still for a moment, so it isn't checking half-written lines.
-- Gemini. One call works out the problem (the answer stays in the app), one reviews your work against it, and one writes hints. If a model is overloaded or slow, it falls back to another one the key has access to.
-- Not giving away the answer. Everything shown to you goes through a check first: a direct comparison against the answer and its equivalent forms, then a second model that judges it. If either flags it, you get a generic nudge instead.
+The app is built with Electron, React and TypeScript. The monkey and its buttons live in a small always-on-top window that never takes focus, and the red box is drawn on a separate transparent layer that lets clicks through.
+
+To see the screen, it finds the window in front with Win32 calls (through `koffi`) and reads browser tab addresses with Windows UI Automation. Screenshots come from Electron's `desktopCapturer`, and myTA's own windows are left out of them. To decide when to look, it compares a tiny grayscale thumbnail a few times a second. It only reads your work after it changes and then stays still for a moment, so it isn't checking half-written lines.
+
+Gemini does the thinking in three calls. One works out the problem (the answer stays in the app), one reviews your work against it, and one writes hints. If a model is overloaded or slow, it falls back to another one the key has access to.
+
+To make sure it never gives away the answer, everything shown to you goes through a check first: a direct comparison against the answer and its equivalent forms, then a second model that judges it. If either one flags it, you get a generic nudge instead.
 
 ## Tests
 
